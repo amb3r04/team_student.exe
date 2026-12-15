@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STUDENT.EXE — Architecture, Flowcharts &amp; Viva Guide</title>
+  <style>
+    :root {
+      --bg-grid: #F7F2E8;
+      --surface: #FFFFFF;
+      --surface-alt: #FAF7F0;
+      --border: #231F20;
+      --text: #1E1B18;
+      --muted: #5C554E;
+      --yellow: #F5D978;
+      --sage: #C9DFC1;
+      --blue: #BBD1ED;
+      --lavender: #D8C7F0;
+      --coral: #F3B5AD;
+      --danger: #B91C1C;
+      --safe: #15803D;
+      --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text);
+      background-color: var(--bg-grid);
+      background-image:
+        linear-gradient(to right, rgba(35, 31, 32, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(35, 31, 32, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+      line-height: 1.55;
+      padding: 24px 16px 48px;
+    }
+
+    .shell {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    /* Top Presentation Header */
+    .hero {
+      background: var(--yellow);
+      border: 3px solid var(--border);
+      box-shadow: 6px 6px 0 var(--border);
+      padding: 24px 28px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--border);
+      color: #FFF;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+    }
+    .hero p {
+      font-size: 14px;
+      color: #36302A;
+      margin-top: 6px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 2.5px solid var(--border);
+      box-shadow: 3px 3px 0 var(--border);
+      padding: 9px 15px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--border);
+    }
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--border);
+    }
+    .btn-dark {
+      background: var(--border);
+      color: #FFF;
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      box-shadow: 3px 3px 0 var(--border);
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.1s ease;
+    }
+    .tab-btn:hover {
+      background: var(--surface-alt);
+    }
+    .tab-btn.active {
+      background: var(--border);
+      color: #FFF;
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--border);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 3px solid var(--border);
+      box-shadow: 5px 5px 0 var(--border);
+      padding: 22px 24px;
+      margin-bottom: 22px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2.5px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .card-title {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+    }
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    /* Grid layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .mini-card {
+      border: 2.5px solid var(--border);
+      padding: 14px 16px;
+      background: var(--surface-alt);
+    }
+    .mini-card h4 {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .mini-card p, .mini-card li {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* SVG Flowchart Wrapper */
+    .svg-wrap {
+      background: #FFFFFF;
+      border: 2.5px solid var(--border);
+      padding: 16px;
+      overflow-x: auto;
+      text-align: center;
+    }
+    .svg-wrap svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Math & Formulas */
+    .formula-box {
+      background: var(--surface-alt);
+      border: 2.5px solid var(--border);
+      padding: 16px 20px;
+      margin: 12px 0;
+      font-family: var(--font-mono);
+      font-size: 14px;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+    }
+    .frac .num {
+      border-bottom: 2px solid var(--border);
+      padding: 0 6px 2px;
+    }
+    .frac .den {
+      padding: 2px 6px 0;
+    }
+
+    /* Interactive Calculators */
+    .calc-panel {
+      background: var(--blue);
+      border: 2.5px solid var(--border);
+      padding: 18px;
+      margin-top: 14px;
+    }
+    .calc-controls {
+      display: flex;
+      gap: 14px;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+    .field input {
+      width: 120px;
+      padding: 8px 10px;
+      border: 2.5px solid var(--border);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 14px;
+      background: #FFF;
+    }
+    .calc-output {
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: #FFF;
+      border: 2.5px solid var(--border);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      border: 2px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--yellow);
+      font-weight: 800;
+    }
+    tr:nth-child(even) td {
+      background: var(--surface-alt);
+    }
+
+    code {
+      font-family: var(--font-mono);
+      background: #EFECE6;
+      padding: 1px 5px;
+      border: 1px solid #D5CFC5;
+      font-size: 12.5px;
+    }
+    pre.code-block {
+      background: #1E1B18;
+      color: #F7F2E8;
+      border: 2.5px solid var(--border);
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      overflow-x: auto;
+      line-height: 1.5;
+      margin-top: 10px;
+    }
+
+    /* Accordion FAQ */
+    .faq {
+      border: 2.5px solid var(--border);
+      margin-bottom: 12px;
+      background: var(--surface);
+    }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-alt);
+      border: none;
+      padding: 13px 16px;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text);
+    }
+    .faq-q:hover { background: var(--yellow); }
+    .faq-a {
+      display: none;
+      padding: 14px 16px;
+      border-top: 2px solid var(--border);
+      font-size: 14px;
+      color: #2D2926;
+    }
+    .faq.open .faq-a { display: block; }
+    .faq.open .faq-q { background: var(--yellow); }
+
+    @media print {
+      body { background: #FFF; padding: 0; }
+      .tabs, .hero-actions { display: none !important; }
+      .panel { display: block !important; page-break-inside: avoid; }
+      .card { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+
+    <!-- Header -->
+    <header class="hero">
+      <div>
+        <span class="hero-tag">UPES DEHRADUN &bull; B.TECH CSE (FRESHER) &bull; C HACKATHON</span>
+        <h1>STUDENT.EXE — SYSTEM WORKFLOW &amp; FLOWCHARTS</h1>
+        <p>100% Offline Presentation Deck: C99 Architecture, Flowcharts, Formulas &amp; Viva Guide</p>
+      </div>
+      <div class="hero-actions">
+        <a href="index.html" class="btn">Launch Web App</a>
+        <button class="btn btn-dark" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" id="tabBar">
+      <button class="tab-btn active" data-tab="overview">1. Overview &amp; Syllabus</button>
+      <button class="tab-btn" data-tab="flow-arch">2. Architecture &amp; Auth Flow</button>
+      <button class="tab-btn" data-tab="flow-logic">3. Attendance &amp; Panic Flow</button>
+      <button class="tab-btn" data-tab="algorithms">4. Algorithms &amp; Live Math</button>
+      <button class="tab-btn" data-tab="functions">5. C Functions &amp; Viva Q&amp;A</button>
+    </nav>
+
+    <!-- TAB 1: OVERVIEW & SYLLABUS -->
+    <section id="overview" class="panel active">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Project Vision &amp; 1st-Year C Syllabus Alignment</h2>
+          <span class="pill">PURE ANSI C99</span>
+        </div>
+        <p style="margin-bottom:14px;">
+          <strong>STUDENT.EXE</strong> solves three daily fresher problems at UPES (<strong>C Programming</strong>, <strong>Engineering Mathematics</strong>, and <strong>Problem Solving</strong>) using only 1st-year C programming concepts up to <strong>File Handling</strong>.
+        </p>
+        <div class="grid-3">
+          <div class="mini-card" style="background:var(--sage);">
+            <h4>1. Structures &amp; Arrays</h4>
+            <p>Models <code>Subject</code>, <code>Expense</code>, <code>Friend</code>, <code>Exam</code>, <code>Task</code>, and <code>Quest</code> inside a single master <code>StudentData</code> struct.</p>
+          </div>
+          <div class="mini-card" style="background:var(--blue);">
+            <h4>2. Functions &amp; Pointers</h4>
+            <p>Modular math helpers (<code>calc_consecutive_needed</code>, <code>calc_safe_daily_limit</code>) and <code>FILE *</code> / struct pointers.</p>
+          </div>
+          <div class="mini-card" style="background:var(--lavender);">
+            <h4>3. File Handling (3 Ways)</h4>
+            <p>Text I/O (<code>credentials.txt</code> via <code>fscanf</code>/<code>fprintf</code>), Binary I/O (<code>.dat</code> via <code>fwrite</code>/<code>fread</code>), and JSON export for the UI.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">6 Core Modules (1:1 Match Between C Terminal &amp; Web UI)</h2>
+          <span class="pill">DUAL-MODE</span>
+        </div>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>[1] Command Center</h4>
+            <p>Aggregates safe daily spend, overall attendance %, danger alerts, and nearest exam countdown.</p>
+          </div>
+          <div class="mini-card">
+            <h4>[2] Finance Sentinel</h4>
+            <p>Tracks monthly budget, categorized expenses, dynamic daily allowance, and campus friend bill splitting.</p>
+          </div>
+          <div class="mini-card">
+            <h4>[3] Study Hub</h4>
+            <p>Tracks exam countdowns with confidence ratings (1-5) and lab assignment deadlines.</p>
+          </div>
+          <div class="mini-card">
+            <h4>[4] Attendance Tracker</h4>
+            <p>Enforces the 75% cutoff: computes exact consecutive classes needed or safe bunks available.</p>
+          </div>
+          <div class="mini-card">
+            <h4>[5] Daily Quests</h4>
+            <p>Gamified daily checklist (labs, math practice, spending limit) with completion tracking.</p>
+          </div>
+          <div class="mini-card" style="background:var(--coral);">
+            <h4>[6] Panic Mode</h4>
+            <p>4-tier crisis radar that cross-checks attendance, exams, budget, and deadlines into ranked directives.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ARCHITECTURE & AUTH FLOWCHART -->
+    <section id="flow-arch" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Flowchart A: Dual-Mode File Handling Architecture</h2>
+          <span class="pill">SYSTEM DESIGN</span>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 880 340" width="880" height="340" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, sans-serif">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#231F20"/>
+              </marker>
+            </defs>
+
+            <!-- Mode A Box -->
+            <rect x="20" y="25" width="250" height="120" fill="#BBD1ED" stroke="#231F20" stroke-width="2.5"/>
+            <text x="145" y="52" text-anchor="middle" font-size="14" font-weight="800" fill="#1E1B18">MODE A: PURE C TERMINAL</text>
+            <text x="145" y="75" text-anchor="middle" font-size="12" font-family="Consolas, monospace" fill="#1E1B18">student_survival_kit.c</text>
+            <text x="145" y="98" text-anchor="middle" font-size="12" fill="#36302A">Compiled to nexus_cli.exe</text>
+            <text x="145" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E1B18">100% Offline CLI (No Browser)</text>
+
+            <!-- Storage Box (Center) -->
+            <rect x="315" y="25" width="250" height="290" fill="#F5D978" stroke="#231F20" stroke-width="2.5"/>
+            <text x="440" y="52" text-anchor="middle" font-size="14" font-weight="800" fill="#1E1B18">C FILE HANDLING LAYER</text>
+
+            <rect x="335" y="72" width="210" height="62" fill="#FFFFFF" stroke="#231F20" stroke-width="2"/>
+            <text x="440" y="95" text-anchor="middle" font-size="12.5" font-weight="800" font-family="Consolas, monospace">credentials.txt</text>
+            <text x="440" y="115" text-anchor="middle" font-size="11.5" fill="#5C554E">fopen / fscanf / fprintf (Auth)</text>
+
+            <rect x="335" y="150" width="210" height="62" fill="#FFFFFF" stroke="#231F20" stroke-width="2"/>
+            <text x="440" y="173" text-anchor="middle" font-size="12.5" font-weight="800" font-family="Consolas, monospace">survival_data_&lt;sap&gt;.dat</text>
+            <text x="440" y="193" text-anchor="middle" font-size="11.5" fill="#5C554E">fwrite / fread (Binary Struct)</text>
+
+            <rect x="335" y="228" width="210" height="66" fill="#FFFFFF" stroke="#231F20" stroke-width="2"/>
+            <text x="440" y="251" text-anchor="middle" font-size="12.5" font-weight="800" font-family="Consolas, monospace">data_&lt;sap&gt;.json</text>
+            <text x="440" y="271" text-anchor="middle" font-size="11.5" fill="#5C554E">fprintf() Export for Web UI</text>
+
+            <!-- Mode B Box -->
+            <rect x="610" y="25" width="250" height="120" fill="#C9DFC1" stroke="#231F20" stroke-width="2.5"/>
+            <text x="735" y="52" text-anchor="middle" font-size="14" font-weight="800" fill="#1E1B18">MODE B: C WEB KERNEL</text>
+            <text x="735" y="75" text-anchor="middle" font-size="12" font-family="Consolas, monospace" fill="#1E1B18">nexus_server.c</text>
+            <text x="735" y="98" text-anchor="middle" font-size="12" fill="#36302A">Port 8080 REST Daemon</text>
+            <text x="735" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E1B18">Serves /api/data &amp; /api/panic</text>
+
+            <rect x="610" y="195" width="250" height="100" fill="#D8C7F0" stroke="#231F20" stroke-width="2.5"/>
+            <text x="735" y="225" text-anchor="middle" font-size="14" font-weight="800" fill="#1E1B18">WEB FRONTEND UI</text>
+            <text x="735" y="248" text-anchor="middle" font-size="12" font-family="Consolas, monospace">index.html + app.js</text>
+            <text x="735" y="270" text-anchor="middle" font-size="11.5" fill="#36302A">UPES Onboarding &amp; Charts</text>
+
+            <!-- Arrows -->
+            <line x1="270" y1="95" x2="333" y2="95" stroke="#231F20" stroke-width="2.5" marker-end="url(#arrow)"/>
+            <line x1="270" y1="120" x2="333" y2="180" stroke="#231F20" stroke-width="2.5" marker-end="url(#arrow)"/>
+            <line x1="270" y1="135" x2="333" y2="255" stroke="#231F20" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+            <line x1="545" y1="260" x2="610" y2="110" stroke="#231F20" stroke-width="2.5" marker-end="url(#arrow)"/>
+            <line x1="735" y1="145" x2="735" y2="193" stroke="#231F20" stroke-width="2.5" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Flowchart B: Student Authentication &amp; Profile Loading</h2>
+          <span class="pill">credentials.txt</span>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 860 390" width="860" height="390" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, sans-serif">
+            <defs>
+              <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#231F20"/>
+              </marker>
+            </defs>
+
+            <!-- Start -->
+            <rect x="330" y="15" width="200" height="42" rx="21" fill="#F5D978" stroke="#231F20" stroke-width="2.5"/>
+            <text x="430" y="41" text-anchor="middle" font-size="13" font-weight="800">START: show_auth_menu()</text>
+
+            <!-- Decision -->
+            <polygon points="430,82 545,125 430,168 315,125" fill="#FFFFFF" stroke="#231F20" stroke-width="2.5"/>
+            <text x="430" y="129" text-anchor="middle" font-size="12.5" font-weight="800">User Choice (1 / 2 / 3)?</text>
+
+            <!-- Branch 1: Login -->
+            <rect x="35" y="195" width="230" height="64" fill="#BBD1ED" stroke="#231F20" stroke-width="2.5"/>
+            <text x="150" y="218" text-anchor="middle" font-size="12.5" font-weight="800">[1] Student Login</text>
+            <text x="150" y="238" text-anchor="middle" font-size="11.5">Read credentials.txt via fscanf()</text>
+            <text x="150" y="252" text-anchor="middle" font-size="11.5">Compare SAP &amp; Pass (strcmp)</text>
+
+            <!-- Branch 2: Register -->
+            <rect x="315" y="195" width="230" height="64" fill="#C9DFC1" stroke="#231F20" stroke-width="2.5"/>
+            <text x="430" y="218" text-anchor="middle" font-size="12.5" font-weight="800">[2] Register New Fresher</text>
+            <text x="430" y="238" text-anchor="middle" font-size="11.5">Append to credentials.txt (fprintf)</text>
+            <text x="430" y="252" text-anchor="middle" font-size="11.5">Seed C, Maths, Problem Solving</text>
+
+            <!-- Branch 3: Demo -->
+            <rect x="595" y="195" width="230" height="64" fill="#D8C7F0" stroke="#231F20" stroke-width="2.5"/>
+            <text x="710" y="218" text-anchor="middle" font-size="12.5" font-weight="800">[3] Quick Demo Login</text>
+            <text x="710" y="238" text-anchor="middle" font-size="11.5">Auto-login SAP: 68743</text>
+            <text x="710" y="252" text-anchor="middle" font-size="11.5">(Arjun Sharma - UPES)</text>
+
+            <!-- Load Binary -->
+            <rect x="265" y="295" width="330" height="72" fill="#FFFFFF" stroke="#231F20" stroke-width="2.5"/>
+            <text x="430" y="320" text-anchor="middle" font-size="13" font-weight="800">Load / Save survival_data_&lt;sap&gt;.dat</text>
+            <text x="430" y="340" text-anchor="middle" font-size="11.5">fread() / fwrite() + Export data_&lt;sap&gt;.json</text>
+            <text x="430" y="356" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803D">Enter Command Center Dashboard</text>
+
+            <!-- Connectors -->
+            <line x1="430" y1="57" x2="430" y2="80" stroke="#231F20" stroke-width="2.5" marker-end="url(#arr2)"/>
+            <polyline points="315,125 150,125 150,193" fill="none" stroke="#231F20" stroke-width="2.5" marker-end="url(#arr2)"/>
+            <line x1="430" y1="168" x2="430" y2="193" stroke="#231F20" stroke-width="2.5" marker-end="url(#arr2)"/>
+            <polyline points="545,125 710,125 710,193" fill="none" stroke="#231F20" stroke-width="2.5" marker-end="url(#arr2)"/>
+
+            <polyline points="150,259 150,331 263,331" fill="none" stroke="#231F20" stroke-width="2.5" marker-end="url(#arr2)"/>
+            <line x1="430" y1="259" x2="430" y2="293" stroke="#231F20" stroke-width="2.5" marker-end="url(#arr2)"/>
+            <polyline points="710,259 710,331 597,331" fill="none" stroke="#231F20" stroke-width="2.5" marker-end="url(#arr2)"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ATTENDANCE & PANIC FLOWCHARTS -->
+    <section id="flow-logic" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Flowchart C: Attendance 75% Cutoff Decision Engine</h2>
+          <span class="pill">CORE MATH</span>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 860 360" width="860" height="360" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, sans-serif">
+            <defs>
+              <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#231F20"/>
+              </marker>
+            </defs>
+
+            <rect x="285" y="14" width="290" height="44" fill="#BBD1ED" stroke="#231F20" stroke-width="2.5"/>
+            <text x="430" y="41" text-anchor="middle" font-size="13" font-weight="800">Input: Attended (A) &amp; Total (T)</text>
+
+            <rect x="285" y="82" width="290" height="42" fill="#FFFFFF" stroke="#231F20" stroke-width="2.5"/>
+            <text x="430" y="108" text-anchor="middle" font-size="13" font-weight="700">Compute Pct = (A / T) * 100</text>
+
+            <polygon points="430,146 550,192 430,238 310,192" fill="#F5D978" stroke="#231F20" stroke-width="2.5"/>
+            <text x="430" y="196" text-anchor="middle" font-size="13" font-weight="800">Is Pct &lt; 75% ?</text>
+
+            <!-- YES: Danger -->
+            <rect x="40" y="255" width="320" height="82" fill="#F3B5AD" stroke="#231F20" stroke-width="2.5"/>
+            <text x="200" y="279" text-anchor="middle" font-size="13" font-weight="800" fill="#7F1D1D">YES: ACADEMIC DANGER</text>
+            <text x="200" y="301" text-anchor="middle" font-size="12" font-family="Consolas, monospace">needed = ceil((75*T - 100*A) / 25)</text>
+            <text x="200" y="322" text-anchor="middle" font-size="12">Attend next N classes consecutively</text>
+
+            <!-- NO: Safe -->
+            <rect x="500" y="255" width="320" height="82" fill="#C9DFC1" stroke="#231F20" stroke-width="2.5"/>
+            <text x="660" y="279" text-anchor="middle" font-size="13" font-weight="800" fill="#14532D">NO: SAFE STANDING</text>
+            <text x="660" y="301" text-anchor="middle" font-size="12" font-family="Consolas, monospace">bunks = floor((100*A - 75*T) / 75)</text>
+            <text x="660" y="322" text-anchor="middle" font-size="12">Shows exact safe bunks available</text>
+
+            <line x1="430" y1="58" x2="430" y2="80" stroke="#231F20" stroke-width="2.5" marker-end="url(#arr3)"/>
+            <line x1="430" y1="124" x2="430" y2="144" stroke="#231F20" stroke-width="2.5" marker-end="url(#arr3)"/>
+            <polyline points="310,192 200,192 200,253" fill="none" stroke="#231F20" stroke-width="2.5" marker-end="url(#arr3)"/>
+            <polyline points="550,192 660,192 660,253" fill="none" stroke="#231F20" stroke-width="2.5" marker-end="url(#arr3)"/>
+            <text x="240" y="184" font-size="12" font-weight="800" fill="#B91C1C">YES</text>
+            <text x="605" y="184" font-size="12" font-weight="800" fill="#15803D">NO</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Flowchart D: Panic Mode 4-Tier Crisis Radar</h2>
+          <span class="pill">DECISION MATRIX</span>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 860 280" width="860" height="280" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, sans-serif">
+            <defs>
+              <marker id="arr4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#231F20"/>
+              </marker>
+            </defs>
+
+            <rect x="20" y="95" width="145" height="75" fill="#F3B5AD" stroke="#231F20" stroke-width="2.5"/>
+            <text x="92" y="126" text-anchor="middle" font-size="13" font-weight="800">PANIC MODE</text>
+            <text x="92" y="146" text-anchor="middle" font-size="11.5">Triggered by User</text>
+
+            <rect x="210" y="15" width="210" height="54" fill="#FFFFFF" stroke="#231F20" stroke-width="2.5"/>
+            <text x="315" y="38" text-anchor="middle" font-size="12" font-weight="800">1. Attendance &lt; 75%?</text>
+            <text x="315" y="55" text-anchor="middle" font-size="11" fill="#B91C1C">Priority 1: Debarment Risk</text>
+
+            <rect x="210" y="80" width="210" height="54" fill="#FFFFFF" stroke="#231F20" stroke-width="2.5"/>
+            <text x="315" y="103" text-anchor="middle" font-size="12" font-weight="800">2. Exam &lt;= 3 Days?</text>
+            <text x="315" y="120" text-anchor="middle" font-size="11" fill="#B45309">Priority 2: PYQ Drill Mode</text>
+
+            <rect x="210" y="145" width="210" height="54" fill="#FFFFFF" stroke="#231F20" stroke-width="2.5"/>
+            <text x="315" y="168" text-anchor="middle" font-size="12" font-weight="800">3. Safe Daily &lt;= Rs.100?</text>
+            <text x="315" y="185" text-anchor="middle" font-size="11" fill="#B91C1C">Priority 3: Freeze Spending</text>
+
+            <rect x="210" y="210" width="210" height="54" fill="#FFFFFF" stroke="#231F20" stroke-width="2.5"/>
+            <text x="315" y="233" text-anchor="middle" font-size="12" font-weight="800">4. Lab Due &lt;= 24 Hrs?</text>
+            <text x="315" y="250" text-anchor="middle" font-size="11" fill="#1D4ED8">Priority 4: Urgent Submit</text>
+
+            <rect x="490" y="85" width="340" height="100" fill="#F5D978" stroke="#231F20" stroke-width="2.5"/>
+            <text x="660" y="116" text-anchor="middle" font-size="14" font-weight="900">RANKED SURVIVAL PLAN</text>
+            <text x="660" y="140" text-anchor="middle" font-size="12">Outputs exact recovery directives</text>
+            <text x="660" y="160" text-anchor="middle" font-size="12">(or ALL CLEAR if crisis_count == 0)</text>
+
+            <line x1="165" y1="132" x2="208" y2="42" stroke="#231F20" stroke-width="2" marker-end="url(#arr4)"/>
+            <line x1="165" y1="132" x2="208" y2="107" stroke="#231F20" stroke-width="2" marker-end="url(#arr4)"/>
+            <line x1="165" y1="132" x2="208" y2="172" stroke="#231F20" stroke-width="2" marker-end="url(#arr4)"/>
+            <line x1="165" y1="132" x2="208" y2="237" stroke="#231F20" stroke-width="2" marker-end="url(#arr4)"/>
+
+            <line x1="420" y1="42" x2="488" y2="115" stroke="#231F20" stroke-width="2" marker-end="url(#arr4)"/>
+            <line x1="420" y1="107" x2="488" y2="125" stroke="#231F20" stroke-width="2" marker-end="url(#arr4)"/>
+            <line x1="420" y1="172" x2="488" y2="145" stroke="#231F20" stroke-width="2" marker-end="url(#arr4)"/>
+            <line x1="420" y1="237" x2="488" y2="160" stroke="#231F20" stroke-width="2" marker-end="url(#arr4)"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ALGORITHMS & LIVE CALCULATORS -->
+    <section id="algorithms" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Algorithm 1: Attendance Recovery &amp; Safe Bunks</h2>
+          <span class="pill">O(1) MATH</span>
+        </div>
+        <p>Given <strong>A</strong> = classes attended, <strong>T</strong> = total classes held, and <strong>C = 75%</strong> cutoff:</p>
+        <div class="formula-box">
+          If Pct &lt; 75%: &nbsp;
+          <span class="frac"><span class="num">A + x</span><span class="den">T + x</span></span> &ge;
+          <span class="frac"><span class="num">75</span><span class="den">100</span></span>
+          &nbsp;&rArr;&nbsp;
+          <strong>x = &lceil; <span class="frac"><span class="num">75T &minus; 100A</span><span class="den">25</span></span> &rceil;</strong>
+          <br><br>
+          If Pct &ge; 75%: &nbsp;
+          <span class="frac"><span class="num">A</span><span class="den">T + b</span></span> &ge;
+          <span class="frac"><span class="num">75</span><span class="den">100</span></span>
+          &nbsp;&rArr;&nbsp;
+          <strong>b = &lfloor; <span class="frac"><span class="num">100A &minus; 75T</span><span class="den">75</span></span> &rfloor;</strong>
+        </div>
+
+        <div class="calc-panel">
+          <strong>LIVE ATTENDANCE CALCULATOR (Try changing values for your teacher!)</strong>
+          <div class="calc-controls">
+            <div class="field">
+              <label for="attIn">Attended (A)</label>
+              <input type="number" id="attIn" value="14" min="0" oninput="updateAttendanceDemo()">
+            </div>
+            <div class="field">
+              <label for="totIn">Total (T)</label>
+              <input type="number" id="totIn" value="20" min="1" oninput="updateAttendanceDemo()">
+            </div>
+          </div>
+          <div class="calc-output" id="attOut"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Algorithm 2: Dynamic Safe Daily Spending Limit</h2>
+          <span class="pill">O(N) BUDGETING</span>
+        </div>
+        <div class="formula-box">
+          Remaining Balance = Monthly Budget &minus; &Sigma;(Expenses)
+          <br>
+          <strong>Safe Daily Limit = <span class="frac"><span class="num">Remaining Balance</span><span class="den">Days Left in Month</span></span></strong>
+        </div>
+
+        <div class="calc-panel" style="background:var(--sage);">
+          <strong>LIVE DAILY ALLOWANCE CALCULATOR</strong>
+          <div class="calc-controls">
+            <div class="field">
+              <label for="budIn">Budget (Rs.)</label>
+              <input type="number" id="budIn" value="7500" min="0" oninput="updateBudgetDemo()">
+            </div>
+            <div class="field">
+              <label for="spnIn">Spent (Rs.)</label>
+              <input type="number" id="spnIn" value="920" min="0" oninput="updateBudgetDemo()">
+            </div>
+            <div class="field">
+              <label for="dayIn">Days Left</label>
+              <input type="number" id="dayIn" value="7" min="1" max="31" oninput="updateBudgetDemo()">
+            </div>
+          </div>
+          <div class="calc-output" id="budOut"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: C FUNCTIONS & VIVA Q&A -->
+    <section id="functions" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">C Function Reference (student_survival_kit.c)</h2>
+          <span class="pill">SYLLABUS MAP</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>C Function</th>
+                <th>Syllabus Concept</th>
+                <th>How It Works</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>authenticate_student()</code></td>
+                <td>File Handling (<code>fscanf</code>)</td>
+                <td>Opens <code>credentials.txt</code> in <code>"r"</code> mode, scans SAP ID, password, and name, and validates with <code>strcmp()</code>.</td>
+              </tr>
+              <tr>
+                <td><code>register_student()</code></td>
+                <td>File Handling (<code>fprintf</code>)</td>
+                <td>Opens <code>credentials.txt</code> in <code>"a+"</code> append mode and writes a new student record line.</td>
+              </tr>
+              <tr>
+                <td><code>save_to_binary()</code></td>
+                <td>Binary I/O (<code>fwrite</code>)</td>
+                <td>Writes the entire <code>StudentData</code> struct directly to <code>survival_data_&lt;sap&gt;.dat</code>.</td>
+              </tr>
+              <tr>
+                <td><code>load_from_binary()</code></td>
+                <td>Binary I/O (<code>fread</code>)</td>
+                <td>Reads the saved <code>StudentData</code> struct back into memory on login.</td>
+              </tr>
+              <tr>
+                <td><code>export_to_json()</code></td>
+                <td>Text I/O (<code>fprintf</code>)</td>
+                <td>Loops over subjects, expenses, exams, tasks, and friends to write <code>data_&lt;sap&gt;.json</code> for the web viewer.</td>
+              </tr>
+              <tr>
+                <td><code>calc_consecutive_needed()</code></td>
+                <td>Functions &amp; Math</td>
+                <td>Computes <code>ceilf((75 * total - 100 * attended) / 25.0f)</code>.</td>
+              </tr>
+              <tr>
+                <td><code>calc_safe_bunks()</code></td>
+                <td>Functions &amp; Math</td>
+                <td>Computes <code>floorf((100 * attended - 75 * total) / 75.0f)</code>.</td>
+              </tr>
+              <tr>
+                <td><code>show_panic_mode()</code></td>
+                <td>Control Flow (<code>if</code> / <code>for</code>)</td>
+                <td>Evaluates all 4 crisis checks and prints ranked action directives.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Viva Questions &amp; Model Answers (Click to Expand)</h2>
+          <span class="pill">VIVA PREP</span>
+        </div>
+
+        <div class="faq open">
+          <button class="faq-q" type="button">
+            <span>Q1. We only studied C up to File Handling. How does the Web UI connect?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-a">
+            "Sir/Ma'am, all business logic, structs, calculations, and persistence are written in pure C99 using standard File Handling (<code>fopen</code>, <code>fwrite</code>, <code>fread</code>, <code>fprintf</code>, <code>fscanf</code>). Our C program exports the calculated records to a JSON file using <code>fprintf()</code>, and the HTML page acts as a visual viewer. We also have <code>nexus_cli.exe</code> which runs 100% in the terminal with zero browser."
+          </div>
+        </div>
+
+        <div class="faq">
+          <button class="faq-q" type="button">
+            <span>Q2. Explain the difference between your .dat file and .txt file.</span>
+            <span>+</span>
+          </button>
+          <div class="faq-a">
+            "<code>credentials.txt</code> uses <strong>Text File Handling</strong> (<code>fprintf</code> / <code>fscanf</code>) so login records are human-readable. <code>survival_data_68743.dat</code> uses <strong>Binary File Handling</strong> (<code>fwrite</code> / <code>fread</code>) to save and load the entire <code>struct StudentData</code> in one fast operation."
+          </div>
+        </div>
+
+        <div class="faq">
+          <button class="faq-q" type="button">
+            <span>Q3. How do you calculate consecutive classes needed for 75% attendance?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-a">
+            "We solve <code>(A + x) / (T + x) &gt;= 75 / 100</code>. Rearranging gives <code>25x &gt;= 75T - 100A</code>, so <code>x = ceil((75T - 100A) / 25)</code>. Our C function <code>calc_consecutive_needed()</code> implements this with <code>ceilf()</code> from <code>&lt;math.h&gt;</code>."
+          </div>
+        </div>
+
+        <div class="faq">
+          <button class="faq-q" type="button">
+            <span>Q4. What happens when a new user registers?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-a">
+            "<code>register_student()</code> appends their SAP ID, password, and name to <code>credentials.txt</code>, initializes the 3 UPES B.Tech CSE Fresher subjects (C Programming, Engineering Mathematics, Problem Solving), and creates their own personal <code>survival_data_&lt;sap&gt;.dat</code> and <code>data_&lt;sap&gt;.json</code> files."
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // Tab switching (safe, no implicit global event dependency)
+    document.querySelectorAll('.tab-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+        document.querySelectorAll('.panel').forEach(function (p) { p.classList.remove('active'); });
+        btn.classList.add('active');
+        var target = document.getElementById(btn.getAttribute('data-tab'));
+        if (target) target.classList.add('active');
+      });
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(function (qBtn) {
+      qBtn.addEventListener('click', function () {
+        qBtn.parentElement.classList.toggle('open');
+      });
+    });
+
+    // Live Attendance Calculator
+    function updateAttendanceDemo() {
+      var a = parseInt(document.getElementById('attIn').value, 10);
+      var t = parseInt(document.getElementById('totIn').value, 10);
+      var out = document.getElementById('attOut');
+      if (isNaN(a) || isNaN(t) || t <= 0 || a < 0 || a > t) {
+        out.innerHTML = '<span style="color:#B91C1C;">Enter valid numbers (Attended &lt;= Total, Total &gt; 0).</span>';
+        return;
+      }
+      var pct = (a / t) * 100;
+      if (pct < 75) {
+        var needed = Math.ceil((75 * t - 100 * a) / 25);
+        out.innerHTML = '<span style="color:#B91C1C;">Current: ' + pct.toFixed(1) + '% [DANGER] &rarr; Attend next ' + needed + ' consecutive class(es) with 0 bunks.</span>';
+      } else {
+        var bunks = Math.floor((100 * a - 75 * t) / 75);
+        out.innerHTML = '<span style="color:#15803D;">Current: ' + pct.toFixed(1) + '% [SAFE] &rarr; You can safely bunk ' + bunks + ' class(es).</span>';
+      }
+    }
+
+    // Live Budget Calculator
+    function updateBudgetDemo() {
+      var b = parseFloat(document.getElementById('budIn').value) || 0;
+      var s = parseFloat(document.getElementById('spnIn').value) || 0;
+      var d = parseInt(document.getElementById('dayIn').value, 10) || 1;
+      var out = document.getElementById('budOut');
+      if (d <= 0) d = 1;
+      var rem = b - s;
+      var daily = rem > 0 ? rem / d : 0;
+      var color = daily <= 100 ? '#B91C1C' : '#15803D';
+      out.innerHTML = '<span style="color:' + color + ';">Remaining: Rs. ' + rem.toFixed(2) + ' &rarr; Safe Daily Limit: Rs. ' + daily.toFixed(2) + ' / day</span>';
+    }
+
+    updateAttendanceDemo();
+    updateBudgetDemo();
+  </script>
+</body>
+</html>

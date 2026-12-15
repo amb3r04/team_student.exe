@@ -1,4 +1,22 @@
-
+/*
+ * ============================================================================
+ *   STUDENT.EXE â€” STUDENT SURVIVAL SYSTEM
+ *   Engineered for UPES B.Tech CSE Freshers | C Programming Hackathon
+ *   Architecture: Pure ANSI C99 | Standard File Handling & Data Structures
+ * ============================================================================
+ *   Topics Covered (1st Year C Syllabus):
+ *     1. Variables, Data Types & Operators
+ *     2. Control Structures (if-else, switch-case)
+ *     3. Loops (for, while, do-while)
+ *     4. Arrays & String Manipulation (<string.h>)
+ *     5. Structures (typedef struct) & Arrays of Structures
+ *     6. Modular Functions & Parameter Passing
+ *     7. File Handling (fopen, fclose, fread, fwrite, fprintf, fscanf)
+ *        - User Authentication via File Handling ("credentials.txt")
+ *        - Student Data Persistence via Binary ("survival_data_<sap>.dat")
+ *        - JSON Export for Web UI ("data_<sap>.json")
+ * ============================================================================
+ */
 
 #include <stdio.h>
 #include <stdlib.h>

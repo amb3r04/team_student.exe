@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STUDENT.EXE — Student Survival System</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Space+Grotesk:wght@500;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ================= AUTHENTICATION VIEW ================= -->
+  <div id="authView" class="auth-wrapper" style="display: none;">
+    <div class="auth-card-brutal">
+      <div class="auth-header-strip">
+        <div style="display: inline-flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+          <div class="brand-dot"></div>
+          <span style="font-family: var(--font-heading); font-size: 24px; font-weight: 900; letter-spacing: -0.02em;">STUDENT.EXE</span>
+        </div>
+        <p style="font-size: 13.5px; font-weight: 700; color: #433852;">READY TO SURVIVE THE SEMESTER?</p>
+      </div>
+
+      <div style="padding: 24px 28px;">
+        <div style="display: flex; gap: 8px; margin-bottom: 20px;">
+          <button type="button" class="btn-brutal btn-white active" id="tabLogin" onclick="setAuthMode('login')" style="flex:1;">Sign In</button>
+          <button type="button" class="btn-brutal btn-white" id="tabRegister" onclick="setAuthMode('register')" style="flex:1;">New Player</button>
+        </div>
+
+        <form id="authForm" onsubmit="handleAuthSubmit(event)">
+          <div class="form-group-brutal" id="groupName" style="display: none;">
+            <label for="inputName">Player Name</label>
+            <input type="text" id="inputName" class="input-brutal" placeholder="e.g. Arjun Sharma">
+          </div>
+
+          <div class="form-group-brutal">
+            <label for="inputSap">Student SAP ID / Roll No</label>
+            <input type="text" id="inputSap" class="input-brutal" placeholder="e.g. 68743 or 500092341" required autocomplete="username">
+          </div>
+
+          <div class="form-group-brutal">
+            <label for="inputPass">Access Key (Password)</label>
+            <input type="password" id="inputPass" class="input-brutal" placeholder="••••••••" required autocomplete="current-password">
+          </div>
+
+          <button type="submit" class="btn-brutal btn-primary" style="width: 100%; margin-top: 8px; padding: 12px;" id="btnAuthSubmit">
+            ENTER SYSTEM →
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN APP SHELL ================= -->
+  <div id="appShell" class="app-container" style="display: none;">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand" onclick="navigateTo('dashboard')" title="STUDENT.EXE Root">
+        <div class="brand-dot"></div>
+        <span class="brand-title">STUDENT.EXE</span>
+        <span class="brand-badge">v5.0</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <!-- 1. Command Center -->
+        <button class="nav-item-btn active" data-page="dashboard" onclick="navigateTo('dashboard')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <rect x="3" y="3" width="7" height="7" rx="2"/>
+            <rect x="14" y="3" width="7" height="7" rx="2"/>
+            <rect x="14" y="14" width="7" height="7" rx="2"/>
+            <rect x="3" y="14" width="7" height="7" rx="2"/>
+          </svg>
+          Command Center
+        </button>
+
+        <!-- 2. Finance Sentinel -->
+        <button class="nav-item-btn" data-page="finance" onclick="navigateTo('finance')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <rect x="2" y="6" width="20" height="14" rx="3"/>
+            <path d="M16 13a1 1 0 1 0 2 0 1 1 0 0 0-2 0z"/>
+            <path d="M2 10h20"/>
+          </svg>
+          Finance Sentinel
+        </button>
+
+        <!-- 3. Study Hub -->
+        <button class="nav-item-btn" data-page="study" onclick="navigateTo('study')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
+            <path d="M6 6h10M6 10h10"/>
+          </svg>
+          Study Hub
+        </button>
+
+        <!-- 4. Attendance Tracker -->
+        <button class="nav-item-btn" data-page="attendance" onclick="navigateTo('attendance')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <rect x="3" y="4" width="18" height="18" rx="3"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+            <path d="m9 16 2 2 4-4"/>
+          </svg>
+          Attendance Tracker
+        </button>
+
+        <!-- 5. Daily Quests -->
+        <button class="nav-item-btn" data-page="quests" onclick="navigateTo('quests')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <circle cx="12" cy="12" r="10"/>
+            <circle cx="12" cy="12" r="6"/>
+            <circle cx="12" cy="12" r="2"/>
+          </svg>
+          Daily Quests
+        </button>
+
+        <!-- 6. Panic Mode (Signature Feature Button) -->
+        <button class="nav-item-btn panic-nav-btn" data-page="panic" onclick="navigateTo('panic')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          PANIC MODE
+        </button>
+      </nav>
+
+      <!-- 7. Player Profile Footer -->
+      <div class="sidebar-footer">
+        <div class="player-chip" onclick="openFresherSetupModal(false)" style="cursor:pointer;" title="Click to customize UPES B.Tech CSE Setup">
+          <div class="player-avatar" id="sidebarAvatar">AR</div>
+          <div class="player-info">
+            <span class="player-name" id="userNameLabel">Arjun</span>
+            <span class="player-sap" id="userSapLabel">SAP: 68743</span>
+          </div>
+        </div>
+        <button class="btn-icon-logout" onclick="logout()" title="Logout">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Viewport -->
+    <div class="main-viewport">
+      
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="top-bar-title" id="viewTitle">
+          COMMAND CENTER
+        </div>
+
+        <div class="top-bar-meta">
+          <a href="workflow_and_flowchart.html" target="_blank" class="badge-retro" style="text-decoration:none; background:var(--pastel-yellow); color:var(--text-dark); font-weight:800; cursor:pointer;" title="View System Architecture & Flowcharts">📊 FLOWCHARTS &amp; DOCS</a>
+
+          <div class="badge-retro" id="liveDate">
+            <span>24 NOV 2026</span>
+          </div>
+
+          <div class="badge-retro badge-engine-online" id="enginePill">
+            <span class="engine-dot"></span>
+            <span id="engineLabel">C-99 KERNEL ONLINE</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dynamic Page Content -->
+      <main class="page-content" id="mainContent">
+        <!-- Rendered dynamically by app.js -->
+      </main>
+
+    </div>
+  </div>
+
+  <!-- ================= IN-APP REUSABLE MODAL ================= -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-box-brutal">
+      <div class="modal-top">
+        <h3 id="modalTitle" style="font-family: var(--font-heading); font-size: 17px; font-weight: 800;">Action</h3>
+        <button class="btn-icon-logout" onclick="closeModal()" style="width:28px; height:28px; font-size:16px;">&times;</button>
+      </div>
+      <form id="modalForm" onsubmit="handleModalSubmit(event)">
+        <div class="modal-body" id="modalBody" style="padding: 22px;">
+          <!-- Injected dynamically -->
+        </div>
+        <div style="padding: 14px 22px 20px; display: flex; justify-content: flex-end; gap: 10px; background: var(--surface-alt); border-top: var(--border-width) solid var(--border-dark);">
+          <button type="button" class="btn-brutal btn-white" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn-brutal btn-primary" id="modalSubmitBtn">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Core Controller Script -->
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+# C Compiled Binaries & Object Files
+*.exe
+*.out
+*.o
+*.obj
+*.pdb
+
+# Student.exe Runtime Data & Credentials (NEVER COMMIT)
+credentials.txt
+*.dat
+data_*.json
+
+# Environment Variables & Secrets
+.env
+.env.*
+*.key
+*.pem
+secrets.*
+
+# Frontend / Node.js
+node_modules/
+dist/
+build/
+.next/
+.vite/
+npm-debug.log*
+
+# IDE & OS Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
